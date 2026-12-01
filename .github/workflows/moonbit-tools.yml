@@ -1,0 +1,31 @@
+name: MoonBit tools
+
+on:
+  pull_request:
+    paths:
+      - "tools/moon/**"
+      - ".github/workflows/moonbit-tools.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/moon/**"
+      - ".github/workflows/moonbit-tools.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tools/moon
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install MoonBit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> "$GITHUB_PATH"
+      - run: moon update
+      - run: moon check --target native
+      - run: moon build --target native --release

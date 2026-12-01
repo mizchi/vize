@@ -4,6 +4,6 @@ license = "MIT"
 preferred_target = "native"
 
 import {
-  "moonbitlang/async@0.20.1",
-  "moonbitlang/x@0.4.47",
+  "moonbitlang/async@0.22.11",
+  "moonbitlang/x@0.5.9",
 }

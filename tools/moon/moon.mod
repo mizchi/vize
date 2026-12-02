@@ -1,5 +1,5 @@
 name = "vizejs/tools"
-version = "0.1.0"
+version = "0.1.1"
 license = "MIT"
 preferred_target = "native"
 

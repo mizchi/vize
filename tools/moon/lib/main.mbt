@@ -37,7 +37,7 @@ pub fn is_dir(path : String) -> Bool {
 /// Reads a directory, returning an empty list when enumeration fails.
 pub fn read_dir(path : String) -> Array[String] {
   try {
-    @xfs.read_dir(path)
+    @xfs.read_dir(path).to_array()
   } catch {
     _ => []
   }
